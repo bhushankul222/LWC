@@ -1,0 +1,14 @@
+<apex:page standardController="Case__x" recordSetVar="cases">
+
+<apex:pageblock title="Child Case List Record">
+<apex:pageBlockTable value="{!cases}" var="cas">
+<apex:column value="{!cas.CaseNumber__c}"/>
+<apex:column value="{!cas.Subject__c}"/>
+<apex:column value="{!cas.AccountId__c}"/>
+<apex:column value="{!cas.Status__c}"/>
+<apex:column value="{!cas.Origin__c}"/>
+<apex:column value="{!cas.Reason__c}"/>
+<apex:column value="{!cas.DisplayUrl}"/>
+</apex:pageBlockTable>
+</apex:pageblock>
+</apex:page>

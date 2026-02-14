@@ -1,0 +1,104 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global"  controller="WorkOrderClass" >
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="fieldMap" type="Map"/>
+    <aura:attribute name="Type" type="String" />
+    
+    <aura:attribute name="errorMsg" type="String"/>
+    <aura:attribute name="showSpinner" type="boolean" default="false" />
+    <aura:attribute name="showError" type="boolean" default="false"/>
+    <aura:attribute name="buttonDisabled" type="boolean" default="false" />
+    <aura:attribute name="showSuccess" type="boolean" default="false" />
+    
+    
+    
+    <!--Declare Handler-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="ismodal" type="boolean" default="true"/>
+    
+    
+    <!-- Spinner starts Here -->
+    <aura:if isTrue="{!v.showSpinner}">
+        <div class="demo-only demo-only demo-only_viewport" style="height:6rem">
+            <div role="status" class="slds-spinner slds-spinner_medium">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    <!-- Spinner ends Here -->
+    
+    <!-- Show the Error Message : Start -->
+    <aura:if isTrue="{!v.showError}">
+        <div class="demo-only" style="height:4rem">
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_error" role="status">
+                    <span class="slds-assistive-text">error</span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small ">{!v.errorMsg}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+   <!-- Show the Error Message : End -->
+    
+    <!-- Show the Success Message : Start -->
+    
+    <aura:if isTrue="{!v.showSuccess}">
+        <div class="demo-only" style="height:4rem">
+            <div class="slds-notify_container slds-is-relative">
+                <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+                    <span class="slds-assistive-text">success</span>
+                    <div class="slds-notify__content">
+                        <h2 class="slds-text-heading_small ">Work Orders Successfully Created.</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+   <!-- Show the Success Message : End -->
+    
+    
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_small" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+            <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Create Work Order</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="slds-section slds-is-open">
+                            <div aria-hidden="false" class="slds-section__content">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <lightning:select aura:id="WorkOrderSubType" name="select1" label="Work Order Sub Type"   onchange="{!c.onChange }">
+                                           <option value="">-- Select Work Order Sub Type -- </option>
+                                            <aura:iteration items="{!v.fieldMap}" var="i">
+                                                <option  value="{!i.value}" > {!i.value} </option>
+                                            </aura:iteration>
+                                        </lightning:select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div> 
+                </div> 
+            </div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick="{!c.doCancel}">Cancel</button>
+                <button class="slds-button slds-button_brand" onclick="{!c.doSave}" disabled="{!v.buttonDisabled}" >Save</button>
+            </footer>
+        </div>
+      
+    </section>
+         
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    
+
+    
+    
+    
+    
+</aura:component>

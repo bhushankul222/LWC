@@ -1,0 +1,42 @@
+<aura:component implements="flexipage:availableForAllPageTypes" access="global" controller="StudentRegistartion" >
+	  <aura:attribute name="salutationOptions" type="List" default="[
+        {'label': 'Mr.', 'value': 'Mr.'},
+        {'label': 'Ms.', 'value': 'Ms.'},
+        {'label': 'Mrs.', 'value': 'Mrs.'},
+        {'label': 'Dr.', 'value': 'Dr.'},
+        {'label': 'Prof.', 'value': 'Prof.'},
+    ]"/>
+    <aura:attribute name="newContact" type="Contact"
+        default="{ 'sobjectType': 'Contact',
+                   'Title': '',
+                   'FirstName': '',
+                   'LastName': '',
+                   'Email': '' }" />
+    <aura:attribute name="message" type="String" default=""/>
+    
+    <lightning:card iconName="standard:contact" title="Course Registration">
+        <div class="slds-p-around_medium">
+            <lightning:layout>
+                <lightning:layoutItem size="5" padding="around-small">
+                    <lightning:inputName aura:id="contact"
+              							 label="Student Course Registration Form"
+                                         firstName="{!v.newContact.FirstName}"                 
+                                         lastName="{!v.newContact.LastName}"
+                                         salutation="{!v.newContact.Title}"
+                                         options="{!v.salutationOptions}"
+                                         required="true"  />
+                    <lightning:input aura:id="contact" label="Email" type="email" value="{!v.newContact.Email}"/>
+                    <lightning:input aura:id="Course__c" label="Course" type="search" value="{!v.Course__c.Name}"/>
+                    <lightning:select value="{!v.Registration__c.mode_of_payment__c}" label="Mode of Payment">
+                        <option value="1">CASH</option>  
+                      <option value="2">ONLINE</option>
+                      <option value="3">OTHER</option>   
+                    </lightning:select>
+                    <lightning:button label="Submit" onclick="{!c.handleCreateContact}" variant="brand"  class="slds-m-top_medium"/>
+                </lightning:layoutItem> 
+                  
+            </lightning:layout>
+            <p>{!v.message}</p>
+        </div>
+    </lightning:card>
+</aura:component>

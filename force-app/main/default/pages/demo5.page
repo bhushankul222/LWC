@@ -1,0 +1,11 @@
+<apex:page standardController="Account__x" recordSetVar="accounts">
+<apex:pageblock title="Account List">
+<apex:pageBlockTable value="{!accounts}" var="acct">
+<apex:column value="{!acct.Id}"/>
+<apex:column value="{!acct.Name__c}"/>
+
+<apex:column value="{!acct.DisplayUrl}"/>
+
+</apex:pageBlockTable>
+</apex:pageblock>
+</apex:page>

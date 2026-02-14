@@ -1,0 +1,19 @@
+<apex:page standardController="Contract" recordSetVar="Contract">
+    
+        <div id="lightning" />
+    
+    <script>
+    $Lightning.use("c:WorkOrderSubtTypeApp", function() {
+        $Lightning.createComponent("c:WorkOrderCreate",
+                                   { recordId: "{!selected}" },
+                                   "lightning",
+                                   function(cmp) {
+                                       console.log("button was created");
+                                       
+                                   }
+                                  );
+    });
+    </script>
+    
+    
+</apex:page>
